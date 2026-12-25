@@ -23,6 +23,8 @@ const CACHE_DIR = path.join(OPEN_NEXT_DIR, 'cache');
 // Pages that should not be served as CDN-level static files
 const SKIP_NAMES = new Set(['_not-found', '500', 'sitemap.xml', '_error']);
 
+const ROUTE_CACHE_PREFIX = /^route-cache\/[^/]+\/[^/]+\/\$\//;
+
 function getBuildId() {
   const buildIdPath = path.join(ASSETS_DIR, 'BUILD_ID');
   if (!fs.existsSync(buildIdPath)) {
@@ -75,7 +77,7 @@ function run() {
   let skipped = 0;
 
   for (const { fullPath, relPath } of cacheFiles) {
-    const posixRel = relPath.split(path.sep).join('/');
+    const posixRel = relPath.split(path.sep).join('/').replace(ROUTE_CACHE_PREFIX, '');
     const nameWithoutExt = path.basename(posixRel, '.cache');
 
     if (SKIP_NAMES.has(nameWithoutExt)) {
@@ -108,6 +110,11 @@ function run() {
   }
 
   console.log(`\nDone. Extracted ${extracted} page(s), skipped ${skipped}.`);
+
+  if (!fs.existsSync(path.join(ASSETS_DIR, 'index.html'))) {
+    console.error('Home page was not extracted. The OpenNext cache layout may have changed.');
+    process.exit(1);
+  }
 }
 
 run();
