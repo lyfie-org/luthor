@@ -22,7 +22,7 @@
 ## Install
 
 ```bash
-pnpm add @lyfie/luthor-headless lexical @lexical/code @lexical/link @lexical/list @lexical/markdown @lexical/react @lexical/rich-text @lexical/selection @lexical/table @lexical/utils react react-dom
+pnpm add @lyfie/luthor-headless lexical@^0.40.0 @lexical/code@^0.40.0 @lexical/html@^0.40.0 @lexical/link@^0.40.0 @lexical/list@^0.40.0 @lexical/markdown@^0.40.0 @lexical/react@^0.40.0 @lexical/rich-text@^0.40.0 @lexical/selection@^0.40.0 @lexical/table@^0.40.0 @lexical/utils@^0.40.0 react react-dom
 ```
 
 Optional:
@@ -81,7 +81,7 @@ export function Editor() {
 
 - Node: `>=20` (workspace development)
 - React: `^18.0.0 || ^19.0.0`
-- Lexical + `@lexical/*`: `>=0.40.0`
+- Lexical + `@lexical/*`: `>=0.40.0 <0.51.0`
 - Optional `@emoji-mart/data`: `^1.2.1`
 
 ## Documentation

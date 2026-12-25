@@ -106,7 +106,7 @@ See [Collaboration](https://www.luthor.fyi/docs/luthor-headless/features/collabo
 Need full control?
 
 ```bash
-pnpm add @lyfie/luthor-headless lexical @lexical/code @lexical/link @lexical/list @lexical/markdown @lexical/react @lexical/rich-text @lexical/selection @lexical/table @lexical/utils react react-dom
+pnpm add @lyfie/luthor-headless lexical@^0.40.0 @lexical/code@^0.40.0 @lexical/html@^0.40.0 @lexical/link@^0.40.0 @lexical/list@^0.40.0 @lexical/markdown@^0.40.0 @lexical/react@^0.40.0 @lexical/rich-text@^0.40.0 @lexical/selection@^0.40.0 @lexical/table@^0.40.0 @lexical/utils@^0.40.0 react react-dom
 ```
 
 ## :globe_with_meridians: Product Links
