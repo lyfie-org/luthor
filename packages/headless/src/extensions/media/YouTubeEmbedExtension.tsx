@@ -1104,7 +1104,7 @@ export const YOUTUBE_EMBED_MARKDOWN_TRANSFORMER: ElementTransformer = {
     ];
     return `![[youtube:${src}${segments.map((s) => `|${s}`).join("")}]]${formatFrameDirectives(alignment, directives)}`;
   },
-  regExp: /^!\[\[youtube:([^\]|]+)(?:\|([^\]]+))?\]\]((?:\s*<!--[\s\S]*?-->)*)\s*$/,
+  regExp: /^!\[\[youtube:([^\]|]+)(?:\|([^\]]+))?\]\]((?:\s*<!--[\s\S]*-->)?)\s*$/,
   replace: (parentNode: ElementNode, _children, match) => {
     const raw = (match[1] ?? "").trim();
     if (!raw) {

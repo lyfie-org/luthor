@@ -57,7 +57,7 @@ pnpm add @lyfie/luthor
 ## Install headless runtime
 
 ~~~bash
-pnpm add @lyfie/luthor-headless lexical @lexical/react @lexical/rich-text @lexical/list @lexical/link @lexical/code @lexical/table @lexical/markdown @lexical/html @lexical/selection @lexical/utils
+pnpm add @lyfie/luthor-headless lexical@^0.40.0 @lexical/react@^0.40.0 @lexical/rich-text@^0.40.0 @lexical/list@^0.40.0 @lexical/link@^0.40.0 @lexical/code@^0.40.0 @lexical/table@^0.40.0 @lexical/markdown@^0.40.0 @lexical/html@^0.40.0 @lexical/selection@^0.40.0 @lexical/utils@^0.40.0
 ~~~
 
 `@lyfie/luthor-headless` keeps dependencies as peer contracts so your app controls versions.

@@ -591,7 +591,7 @@ export const SAVED_CARD_MARKDOWN_TRANSFORMER: ElementTransformer = {
     }
     return node.getMarkdown();
   },
-  regExp: /^!\[\[card:([^\]|]+)(?:\|([^\]]*))?\]\]((?:\s*<!--[\s\S]*?-->)*)\s*$/,
+  regExp: /^!\[\[card:([^\]|]+)(?:\|([^\]]*))?\]\]((?:\s*<!--[\s\S]*-->)?)\s*$/,
   replace: (parentNode: ElementNode, _children, match) => {
     const url = (match[1] ?? "").trim();
     if (!url) {
