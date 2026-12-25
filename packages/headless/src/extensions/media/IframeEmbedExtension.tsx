@@ -952,7 +952,7 @@ export const IFRAME_EMBED_MARKDOWN_TRANSFORMER: ElementTransformer = {
     ];
     return `![[iframe:${src}${segments.map((s) => `|${s}`).join("")}]]${formatFrameDirectives(alignment, directives)}`;
   },
-  regExp: /^!\[\[iframe:([^\]|]+)(?:\|([^\]]+))?\]\]((?:\s*<!--[\s\S]*?-->)*)\s*$/,
+  regExp: /^!\[\[iframe:([^\]|]+)(?:\|([^\]]+))?\]\]((?:\s*<!--[\s\S]*-->)?)\s*$/,
   replace: (parentNode: ElementNode, _children, match) => {
     const raw = (match[1] ?? "").trim();
     if (!raw) {

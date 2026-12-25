@@ -116,7 +116,7 @@ export function parseFileEmbedMarkdown(
   markdown: string,
   inline = false,
 ): FileEmbedFields | null {
-  const match = /^!\[\[([^\]\r\n]+)\]\]((?:\s*<!--[\s\S]*?-->)*)\s*$/.exec(markdown.trim());
+  const match = /^!\[\[([^\]\r\n]+)\]\]((?:\s*<!--[\s\S]*-->)?)\s*$/.exec(markdown.trim());
   if (!match) {
     return null;
   }
@@ -569,7 +569,7 @@ export const FILE_EMBED_MARKDOWN_TRANSFORMER: ElementTransformer = {
     }
     return node.getMarkdown();
   },
-  regExp: /^!\[\[([^\]\r\n]+)\]\]((?:\s*<!--[\s\S]*?-->)*)\s*$/,
+  regExp: /^!\[\[([^\]\r\n]+)\]\]((?:\s*<!--[\s\S]*-->)?)\s*$/,
   replace: (parentNode: ElementNode, _children, match) => {
     const source = (match[0] ?? "").trim();
     const fields = parseFileEmbedMarkdown(source);

@@ -1395,7 +1395,7 @@ export const IMAGE_MARKDOWN_TRANSFORMER = {
 
     return markdown;
   },
-  regExp: /^!\[((?:\\.|[^\]])*)\]\(([^)\s]+)(?:\s+"((?:[^"\\]|\\.)*)")?\)(\s*(?:<!--[\s\S]*?-->\s*)*)$/,
+  regExp: /^!\[((?:[^\\\]]|(?:\\\\)+(?!\\)\]??|(?:\\\\)*\\(?!\\)\]?)*)\]\(([^)\s]+)(?:\s+"((?:[^"\\]|\\.)*)")?\)(\s*(?:<!--[\s\S]*-->\s*)?)$/,
   replace: (
     parentNode: ElementNode,
     _children: LexicalNode[],
