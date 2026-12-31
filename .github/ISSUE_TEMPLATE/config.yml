@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question or get help
+    url: https://discord.gg/KQNsjGAUUz
+    about: Luthor has help, ideas and release news channels.
+  - name: Report a security problem
+    url: https://github.com/lyfie-org/luthor/security/advisories/new
+    about: Please report vulnerabilities privately, never in a public issue.

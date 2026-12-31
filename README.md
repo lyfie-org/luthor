@@ -158,6 +158,8 @@ pnpm run web:deploy:wsl
 
 Issue tracker: [github.com/lyfie-org/luthor/issues](https://github.com/lyfie-org/luthor/issues)
 
+Found a security problem? Please don't open a public issue. Report it privately through [GitHub security advisories](https://github.com/lyfie-org/luthor/security/advisories/new). See the [security policy](SECURITY.md).
+
 Questions or ideas first? Ask in `#luthor-help` or `#luthor-ideas` on [Discord](https://discord.gg/KQNsjGAUUz).
 
 ## :chart_with_upwards_trend: Community
