@@ -9,7 +9,7 @@
 
 import { useEffect, useState } from 'react';
 import { DownloadSimple, Package } from '@phosphor-icons/react/dist/ssr';
-import { formatCompact } from '@/utils/format';
+import { formatShort } from '@/utils/format';
 
 // Mirrors MetricsApiResponse from the API route — kept local to avoid pulling
 // server-only imports (next/server) into the client bundle.
@@ -59,7 +59,7 @@ export function LiveStats({ initial, children }: LiveStatsProps) {
         if (cancelled || !data) return;
 
         setValues((prev) => {
-          const totalDownloads = formatCompact(data.totalDownloads);
+          const totalDownloads = formatShort(data.totalDownloads);
           const latestVersion  = data.latestVersion ?? prev.latestVersion;
 
           return {

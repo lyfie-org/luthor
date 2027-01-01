@@ -1,11 +1,11 @@
 export const homepageMetrics = {
-  "totalDownloads": 32877,
-  "lastMonthDownloads": 8771,
-  "latestVersion": "2.11.10",
-  "headlessVersion": "2.11.10",
-  "luthorPackageSize": 428548,
-  "headlessPackageSize": 552337,
-  "combinedPackageSize": 980885,
-  "releaseCount": 123,
-  "fetchedAtIso": "2026-10-10T11:12:48.166Z"
+  "totalDownloads": 32875,
+  "lastMonthDownloads": 8121,
+  "latestVersion": "2.11.16",
+  "headlessVersion": "2.11.16",
+  "luthorPackageSize": 433381,
+  "headlessPackageSize": 558799,
+  "combinedPackageSize": 992180,
+  "releaseCount": 135,
+  "fetchedAtIso": "2027-01-01T11:47:57.686Z"
 } as const;
