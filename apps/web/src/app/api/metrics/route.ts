@@ -49,20 +49,11 @@ function stringOrNull(value: unknown): string | null {
   return typeof value === 'string' && value.length > 0 ? value : null;
 }
 
-function toIsoDate(value: unknown): string | null {
-  if (!value) return null;
-  const d = new Date(String(value));
-  return Number.isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
-}
+const STATS_URL = 'https://www.lyfie.org/stats.json';
 
-async function getDownloadPoint(range: string, pkg: string): Promise<number | null> {
-  const encoded = encodeURIComponent(pkg);
-  const data = (await fetchJson(`https://api.npmjs.org/downloads/point/${range}/${encoded}`)) as Record<
-    string,
-    unknown
-  > | null;
-  return numberOrNull(data?.downloads);
-}
+type LyfieStats = {
+  products?: { luthor?: { npmDownloads?: number; npmLastMonth?: number } };
+};
 
 type MetricsApiResponse = {
   totalDownloads: number | null;
@@ -77,34 +68,16 @@ type MetricsApiResponse = {
 
 export async function GET(): Promise<NextResponse> {
   try {
-    const today = new Date().toISOString().slice(0, 10);
-
-    // Both registry blobs are fetched regardless — download counts need the
-    // created dates from them, so version/size/release data comes for free.
+    // Versions, sizes and release counts come from the registry. Download counts
+    // come from lyfie.org, so every Lyfie site shows the same numbers.
     const [luthorReg, headlessReg] = (await Promise.all([
       fetchJson(`https://registry.npmjs.org/${encodeURIComponent(PRIMARY_PACKAGE)}`),
       fetchJson(`https://registry.npmjs.org/${encodeURIComponent(HEADLESS_PACKAGE)}`),
     ])) as [Record<string, unknown> | null, Record<string, unknown> | null];
 
-    const luthorCreated = toIsoDate((luthorReg?.time as Record<string, unknown> | undefined)?.created);
-    const headlessCreated = toIsoDate((headlessReg?.time as Record<string, unknown> | undefined)?.created);
-
-    const [luthorTotal, headlessTotal, luthorMonth, headlessMonth] = await Promise.all([
-      luthorCreated ? getDownloadPoint(`${luthorCreated}:${today}`, PRIMARY_PACKAGE) : null,
-      headlessCreated ? getDownloadPoint(`${headlessCreated}:${today}`, HEADLESS_PACKAGE) : null,
-      getDownloadPoint('last-month', PRIMARY_PACKAGE),
-      getDownloadPoint('last-month', HEADLESS_PACKAGE),
-    ]);
-
-    const totalDownloads =
-      typeof luthorTotal === 'number' || typeof headlessTotal === 'number'
-        ? (luthorTotal ?? 0) + (headlessTotal ?? 0)
-        : null;
-
-    const lastMonthDownloads =
-      typeof luthorMonth === 'number' || typeof headlessMonth === 'number'
-        ? (luthorMonth ?? 0) + (headlessMonth ?? 0)
-        : null;
+    const stats = (await fetchJson(STATS_URL)) as LyfieStats | null;
+    const totalDownloads = numberOrNull(stats?.products?.luthor?.npmDownloads);
+    const lastMonthDownloads = numberOrNull(stats?.products?.luthor?.npmLastMonth);
 
     // Extracted from already-fetched registry data — zero extra network calls.
     const latestVersion = stringOrNull(

@@ -35,7 +35,7 @@ import { LiveStats } from '@/features/home/live-downloads';
 import { LocalLastSync } from '@/features/home/local-last-sync';
 import { ComparisonTable } from '@/features/home/comparison-table';
 import { WhyLuthorReasons } from '@/features/home/why-luthor-reasons';
-import { formatCompact } from '@/utils/format';
+import { formatShort } from '@/utils/format';
 
 export const dynamic = 'force-static';
 export const revalidate = false;
@@ -98,7 +98,7 @@ const WhyLuthorFeatures = nextDynamic(
 
 function getBuildTimeStats() {
   return {
-    totalDownloads: formatCompact(homepageMetrics.totalDownloads),
+    totalDownloads: formatShort(homepageMetrics.totalDownloads),
     latestVersion:  String(homepageMetrics.latestVersion),
     fetchedAtIso:   homepageMetrics.fetchedAtIso,
   };

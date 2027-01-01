@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const PRIMARY_PACKAGE_NAME = '@lyfie/luthor';
 const HEADLESS_PACKAGE_NAME = '@lyfie/luthor-headless';
+const STATS_URL = 'https://www.lyfie.org/stats.json';
 
 const FALLBACK_METRICS = {
   totalDownloads: null,
@@ -63,26 +64,16 @@ async function getPackageMetrics() {
     fetchJson(`https://registry.npmjs.org/${encodeURIComponent(HEADLESS_PACKAGE_NAME)}`),
   ]);
 
-  const today = new Date().toISOString().slice(0, 10);
-  const luthorCreatedDate = toIsoDate(luthorRegistry?.time?.created);
-  const headlessCreatedDate = toIsoDate(headlessRegistry?.time?.created);
-
-  const [luthorTotalDownloads, headlessTotalDownloads, luthorLastMonthDownloads, headlessLastMonthDownloads] =
-    await Promise.all([
-      luthorCreatedDate ? getDownloadPoint(`${luthorCreatedDate}:${today}`, PRIMARY_PACKAGE_NAME) : Promise.resolve(null),
-      headlessCreatedDate ? getDownloadPoint(`${headlessCreatedDate}:${today}`, HEADLESS_PACKAGE_NAME) : Promise.resolve(null),
-      getDownloadPoint('last-month', PRIMARY_PACKAGE_NAME),
-      getDownloadPoint('last-month', HEADLESS_PACKAGE_NAME),
-    ]);
-
+  const stats = await fetchJson(STATS_URL);
   const totalDownloads =
-    typeof luthorTotalDownloads === 'number' || typeof headlessTotalDownloads === 'number'
-      ? (luthorTotalDownloads ?? 0) + (headlessTotalDownloads ?? 0)
-      : null;
+    numberOrNull(stats?.products?.luthor?.npmDownloads) ??
+    (await getDownloadPoint(
+      `${toIsoDate(luthorRegistry?.time?.created)}:${new Date().toISOString().slice(0, 10)}`,
+      PRIMARY_PACKAGE_NAME,
+    ));
   const lastMonthDownloads =
-    typeof luthorLastMonthDownloads === 'number' || typeof headlessLastMonthDownloads === 'number'
-      ? (luthorLastMonthDownloads ?? 0) + (headlessLastMonthDownloads ?? 0)
-      : null;
+    numberOrNull(stats?.products?.luthor?.npmLastMonth) ??
+    (await getDownloadPoint('last-month', PRIMARY_PACKAGE_NAME));
 
   const latestVersion = luthorRegistry?.['dist-tags']?.latest ?? 'N/A';
   const headlessVersion = headlessRegistry?.['dist-tags']?.latest ?? 'N/A';
@@ -99,14 +90,7 @@ async function getPackageMetrics() {
   const releaseCount =
     luthorReleaseCount > 0 || headlessReleaseCount > 0 ? luthorReleaseCount + headlessReleaseCount : null;
 
-  const hasLiveData = Boolean(
-    luthorRegistry ||
-      headlessRegistry ||
-      luthorTotalDownloads ||
-      headlessTotalDownloads ||
-      luthorLastMonthDownloads ||
-      headlessLastMonthDownloads,
-  );
+  const hasLiveData = Boolean(luthorRegistry || headlessRegistry || totalDownloads || lastMonthDownloads);
 
   return {
     totalDownloads,
