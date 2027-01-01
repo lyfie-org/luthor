@@ -10,7 +10,7 @@ export const SITE_URL = 'https://www.luthor.fyi';
 export const SITE_NAME = 'Luthor';
 
 export const SITE_DESCRIPTION =
-  'Open-source Lexical editor for React, Next.js, Astro, and modern JS frameworks, built with love by developers for developers. Free forever by Lyfie.org.';
+  'Open-source Lexical editor for React, Next.js, Astro, and modern JS frameworks, built with love by an engineer for developers. Free forever by Lyfie.org.';
 
 export const SITE_KEYWORDS = [
   'luthor',

@@ -5614,4 +5614,4 @@ Use filters and exact API tokens to find docs quickly.
 - `pkg:headless surface:extension codeIntelligenceExtension`
 - `surface:command insert.table`
 
-Built with love by developers, with AI assistance. [How it's made](https://www.lyfie.org/manifesto/#how-its-made)
+Built with love by an engineer, with AI assistance. [How it's made](https://www.lyfie.org/manifesto/#how-its-made)
