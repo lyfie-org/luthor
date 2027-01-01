@@ -290,3 +290,4 @@ This file helps AI agents discover and query Luthor docs quickly.
 - URL: https://www.luthor.fyi/docs/reference/search-guide/
 - Summary: title: "Search Guide" description: "Docs search syntax, token matching behavior, and filter examples for fast API discovery." package: "shared" docType: "reference" surface: "tooling" keywords: "search guide" "pkg filter" "type filter" "surface filter" props: "maxListIndentation" exports: "ExtensiveEditorProps" "create...
 
+Built with love by developers, with AI assistance. [How it's made](https://www.lyfie.org/manifesto/#how-its-made)

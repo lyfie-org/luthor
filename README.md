@@ -173,3 +173,5 @@ Questions or ideas first? Ask in `#luthor-help` or `#luthor-ideas` on [Discord](
 ## :page_facing_up: License
 
 MIT (c) Luthor Team
+
+Built with love by developers, with AI assistance. [How it's made](https://www.lyfie.org/manifesto/#how-its-made)
