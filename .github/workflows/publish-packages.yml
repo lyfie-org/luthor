@@ -94,9 +94,11 @@ jobs:
             # 2. Publish to NPM
             pnpm publish --access public --no-git-checks --provenance
             
-            # 3. Create GitHub Tag and Release
-            echo "Creating GitHub Release for $TAG_NAME"
-            gh release create "$TAG_NAME" --generate-notes --title "$TAG_NAME"
+            if [[ "$dir" == "packages/headless" ]]; then
+              HEADLESS_VERSION="$NEW_VERSION"
+            else
+              LUTHOR_VERSION="$NEW_VERSION"
+            fi
             
             cd -
           }
@@ -107,6 +109,34 @@ jobs:
 
           if [[ "$TARGET" == "luthor" || "$TARGET" == "both" ]]; then
             publish_pkg "packages/luthor" "@lyfie/luthor" "luthor"
+          fi
+
+          TAGS=()
+          NOTES=()
+          if [[ -n "${LUTHOR_VERSION:-}" ]]; then
+            TAGS+=("luthor@${LUTHOR_VERSION}")
+            NOTES+=("\`@lyfie/luthor@${LUTHOR_VERSION}\`")
+          fi
+          if [[ -n "${HEADLESS_VERSION:-}" ]]; then
+            TAGS+=("headless@${HEADLESS_VERSION}")
+            NOTES+=("\`@lyfie/luthor-headless@${HEADLESS_VERSION}\`")
+          fi
+
+          if [[ ${#TAGS[@]} -gt 0 ]]; then
+            TITLE="v${LUTHOR_VERSION:-$HEADLESS_VERSION}"
+            if [[ -n "${LUTHOR_VERSION:-}" && -n "${HEADLESS_VERSION:-}" && "$LUTHOR_VERSION" != "$HEADLESS_VERSION" ]]; then
+              TITLE="luthor ${LUTHOR_VERSION} + headless ${HEADLESS_VERSION}"
+            fi
+            PACKAGES="${NOTES[0]}"
+            if [[ ${#NOTES[@]} -gt 1 ]]; then
+              PACKAGES="${NOTES[0]} and ${NOTES[1]}"
+            fi
+            echo "Creating GitHub Release for ${TAGS[*]}"
+            gh release create "${TAGS[0]}" --generate-notes --title "$TITLE" --notes "Published: ${PACKAGES}."
+            if [[ ${#TAGS[@]} -gt 1 ]]; then
+              SHA=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAGS[0]}" --jq .object.sha)
+              gh api "repos/${GITHUB_REPOSITORY}/git/refs" -f "ref=refs/tags/${TAGS[1]}" -f "sha=${SHA}"
+            fi
           fi
 
       - name: Commit and Sync Branches
